@@ -1,0 +1,31 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum AnimalAvatar {
+  FOX
+  PANDA
+  TIGER
+  WOLF
+  CAT
+  OWL
+  DOLPHIN
+  LION
+}
+
+model User {
+  id              String        @id @default(uuid())
+  name            String?
+  email           String        @unique
+  password        String
+  avatar          AnimalAvatar  @default(FOX)
+  streak          Int           @default(0)
+  progress        Int           @default(0)
+  productivityScore Float       @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
